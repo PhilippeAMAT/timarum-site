@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+<title>Timarum – Partage reçu / Shared with you</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .card { background: #fff; border-radius: 18px; padding: 1.2rem 1.3rem; margin: 1.2rem 0; box-shadow: 0 2px 10px rgba(22, 35, 58, .08); }
+  .kind { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #E07A1F; margin: 0; }
+  .title { font-size: 1.5rem; font-weight: 800; margin: .2rem 0 .4rem; overflow-wrap: anywhere; }
+  .btn { display: inline-block; box-sizing: border-box; min-height: 48px; padding: .75rem 1.2rem; margin: .35rem .5rem .35rem 0; border-radius: 14px;
+         border: 2px solid #4A6FA5; background: #fff; color: #16233A; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+  .btn.main { background: #F28C28; border-color: #F28C28; color: #fff; font-size: 1.1rem; }
+  .muted { color: #5b6b85; font-size: .95rem; }
+  .warn { color: #b3261e; font-weight: 700; }
+  .ok { color: #2f7a4d; font-weight: 700; }
+  [hidden] { display: none !important; }
+  .lang { float: right; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) {
+    .card { background: #17233a; box-shadow: none; }
+    .btn { background: transparent; color: #e6ecf5; border-color: #7FB2FF; }
+    .muted { color: #9aa8bf; }
+  }
+</style>
+</head>
+<body>
+<header><img src="../icon.png" alt="" width="48" height="48"><span>Timarum</span></header>
+<nav class="lang"><a href="#" id="lang-switch" data-to="en">English</a></nav>
+
+<main>
+  <h1 id="t-head">Partage reçu</h1>
+  <section class="card" id="found" hidden>
+    <p class="kind" id="kind"></p>
+    <p class="title" id="title"></p>
+    <p class="muted" id="t-what">Ouvre-le dans Timarum, l'application pour apprendre le piano : il s'ajoutera à ta bibliothèque.</p>
+    <div id="android" hidden>
+      <a class="btn main" id="open-android" href="#">Ouvrir dans Timarum</a>
+      <p class="muted" id="t-android">Sans Timarum, ce bouton ouvre Google Play. Après l'installation, rouvre ce lien.</p>
+    </div>
+    <div id="desktop" hidden>
+      <a class="btn main" id="open-desktop" href="#">Ouvrir dans Timarum</a>
+      <p class="muted" id="t-desktop">Si Timarum est installé sur cet appareil.</p>
+    </div>
+    <button type="button" class="btn" id="copy">Copier le code</button>
+    <p class="muted" id="t-copy">Puis, dans Timarum : Importer › Coller un code.</p>
+    <p class="ok" id="copied" role="status"></p>
+  </section>
+  <section class="card" id="error" hidden>
+    <p class="warn" id="error-text"></p>
+    <p class="muted" id="t-error">Demande à la personne qui te l'a envoyé de te le renvoyer en entier.</p>
+  </section>
+  <section class="card">
+    <h2 id="t-about-h">Timarum, c'est quoi ?</h2>
+    <p id="t-about">Une application pour apprendre le piano en jouant, avec ton piano numérique ou le clavier de l'écran. Elle fonctionne entièrement hors ligne.</p>
+    <a class="btn" id="install" href="https://play.google.com/store/apps/details?id=com.atoramstudio.timarum">Installer Timarum (Google Play)</a>
+    <p class="muted" id="t-private">Ce que contient ce lien n'est jamais envoyé à un serveur : il est lu ici, dans ton navigateur.</p>
+  </section>
+</main>
+<p class="muted"><a href="../index.html" id="t-privacy">Confidentialité</a></p>
+<script src="relay.js"></script>
+</body>
+</html>
